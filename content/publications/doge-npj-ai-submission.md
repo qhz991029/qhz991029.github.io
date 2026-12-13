@@ -4,6 +4,7 @@ title: "DOGe: Defensive Output Generation for LLM Protection Against Knowledge D
 authors:
   - Pingzhi Li
   - Zhen Tan
+  - Mohan Zhang
   - Huaizhi Qu
   - Huan Liu
   - Tianlong Chen
@@ -11,6 +12,9 @@ venue: Preprint
 venueType: preprint
 year: 2026
 status: preprint
+coFirstAuthors:
+  - Pingzhi Li
+  - Zhen Tan
 specialBadges:
   - Under Review
 links:

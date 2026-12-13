@@ -9,7 +9,9 @@ authors:
   - Runjin Chen
   - Hezhen Hu
   - Kevin Wang
+  - Peihao Wang
   - Huaizhi Qu
+  - Shijie Zhou
   - Dilin Wang
   - Zhicheng Yan
   - Hongyu Xu
@@ -24,7 +26,7 @@ venueType: conference
 year: 2026
 status: accepted
 links:
-  arxiv: "https://arxiv.org/abs/2505.20279"
+  paper: "https://openaccess.thecvf.com/content/CVPR2026/html/Fan_VLM-3R_Vision-Language_Models_Augmented_with_Instruction-Aligned_3D_Reconstruction_CVPR_2026_paper.html"
   code: "https://github.com/VITA-Group/VLM-3R"
 ---
 

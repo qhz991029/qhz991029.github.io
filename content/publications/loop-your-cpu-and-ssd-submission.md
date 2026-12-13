@@ -1,6 +1,6 @@
 ---
 id: loop-your-cpu-and-ssd-submission
-title: "Loop Your CPU and SSD in: Enabling Sustainable and Accessible LLM Inference using Mixed-Precision and Multi-Level Caching"
+title: "Harnessing Your DRAM and SSD for Sustainable and Accessible LLM Inference with Mixed-Precision and Multi-level Caching"
 authors:
   - Jie Peng
   - Zhang Cao

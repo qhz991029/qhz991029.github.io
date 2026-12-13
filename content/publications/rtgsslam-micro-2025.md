@@ -1,6 +1,6 @@
 ---
 id: rtgsslam-micro-2025
-title: "RTGSSLAM: An Edge GPU Plug-in for Real-Time 3D Gaussian Splatting-based SLAM Systems"
+title: "RTGS: Real-Time 3D Gaussian Splatting SLAM via Multi-Level Redundancy Reduction"
 authors:
   - Leshu Li
   - Jiayin Qin
@@ -10,14 +10,18 @@ authors:
   - Ye Han
   - Pingqing Zheng
   - Hongsen Zhang
+  - Yu Cao
   - Tianlong Chen
-  - Yang Zhao
+  - Yang (Katie) Zhao
 venue: MICRO
 venueType: conference
 year: 2025
 status: published
+coFirstAuthors:
+  - Leshu Li
+  - Jiayin Qin
 links:
-  arxiv: "https://arxiv.org/abs/2510.06644"
+  paper: "https://doi.org/10.1145/3725843.3756099"
   code: "https://github.com/UMN-ZhaoLab/RTGS"
 ---
 

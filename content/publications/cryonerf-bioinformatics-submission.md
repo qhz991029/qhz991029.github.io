@@ -1,6 +1,6 @@
 ---
 id: cryonerf-bioinformatics-submission
-title: "CryoNeRF: Generalizable Automated Cryo-EM Reconstruction Using Neural Radiance Field"
+title: "CryoNeRF: generalizable automated cryo-EM reconstruction using neural radiance field"
 authors:
   - Huaizhi Qu
   - Xiao Wang

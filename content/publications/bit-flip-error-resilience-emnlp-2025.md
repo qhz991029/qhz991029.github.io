@@ -4,7 +4,7 @@ title: "Bit-Flip Error Resilience in LLMs: A Comprehensive Analysis and Defense 
 authors:
   - Yuhang Chen
   - Zhen Tan
-  - Ajay Jaiswal
+  - Ajay Kumar Jaiswal
   - Huaizhi Qu
   - Xinyu Zhao
   - Qi Lin

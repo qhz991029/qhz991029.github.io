@@ -1,12 +1,13 @@
 ---
 id: omni-recon-eccv-2024
-title: "Omni-Recon: Advocating a Pretrain-Bake-Finetune Paradigm towards Foundation Neural Radiance Fields"
+title: "Omni-Recon: Harnessing Image-based Rendering for General-Purpose Neural Radiance Fields"
 authors:
   - Yonggan Fu
   - Huaizhi Qu
   - Zhifan Ye
   - Chaojian Li
-  - Yingyan Celine Lin
+  - Kevin Zhao
+  - Yingyan (Celine) Lin
 venue: ECCV
 venueType: conference
 year: 2024
@@ -14,7 +15,7 @@ status: published
 specialBadges:
   - Oral
 links:
-  arxiv: "https://arxiv.org/abs/2403.11131"
+  paper: "https://www.ecva.net/papers/eccv_2024/papers_ECCV/html/2444_ECCV_2024_paper.php"
   code: "https://github.com/GATECH-EIC/Omni-Recon"
 ---
 
