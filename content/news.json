@@ -1,6 +1,20 @@
 [
   {
     "type": "publication",
+    "badge": "ICLR 2027",
+    "icon": "FaFileAlt",
+    "iconColor": "purple.400",
+    "title": "Align-VAE accepted to ICLR 2027",
+    "description": "Align-VAE uses local geometry to improve 3D reconstruction.",
+    "date": "2026",
+    "sortDate": "2026-12-17",
+    "links": [
+      { "text": "OpenReview", "url": "https://openreview.net/forum?id=TjInKkUYCl", "icon": "FaExternalLinkAlt" },
+      { "text": "arXiv", "url": "https://arxiv.org/abs/2610.14734", "icon": "FaFileAlt" }
+    ]
+  },
+  {
+    "type": "publication",
     "badge": "ICML 2026",
     "icon": "FaFileAlt",
     "iconColor": "purple.400",
