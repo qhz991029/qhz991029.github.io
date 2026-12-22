@@ -1,0 +1,485 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Align-VAE · ICLR 2027 · Huaizhi Qu</title>
+  <meta name="description" content="Aligning Attention and Geometry in VecSet VAEs for 3D Reconstruction. Explore matched 3D generations and compare reconstructed surface details.">
+  <meta property="og:title" content="Align-VAE — ICLR 2027">
+  <meta property="og:description" content="Aligning Attention and Geometry in VecSet VAEs for 3D Reconstruction">
+  <meta property="og:image" content="https://qhz991029.github.io/papers/align-vae/media/cover.webp">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="../shared/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="../shared/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="media/rescue.webp" as="image">
+  <link rel="stylesheet" href="../shared/paper.css">
+  <link rel="stylesheet" href="probe.css">
+  <script src="../shared/paper.js" defer></script>
+  <script src="probe-data.js" defer></script>
+  <script src="probe.js" defer></script>
+</head>
+<body id="top">
+  <svg hidden aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="back" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></symbol>
+    <symbol id="page" viewBox="0 0 24 24"><path d="M6 2.5h8L20 9v11a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 20V4a1.5 1.5 0 0 1 2-1.5ZM14 3v6h6M8 13h8m-8 4h6"/></symbol>
+    <symbol id="ext" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="book" viewBox="0 0 24 24"><path d="M12 5c-3-2-6-2-10-1v15c3-1 7-1 10 1 3-2 7-2 10-1V4c-4-1-7-1-10 1v15"/></symbol>
+    <symbol id="quote" viewBox="0 0 24 24"><path d="M9 5c-4 1-6 4-6 9v4h7v-7H6M20 5c-4 1-6 4-6 9v4h7v-7h-4"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="M7 4v16l13-8Z"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path stroke-width="4" d="M8 5v14M16 5v14"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></symbol>
+    <symbol id="zoom-in" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+    <symbol id="zoom-out" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="reset" viewBox="0 0 24 24"><path d="M3.5 11a8.5 8.5 0 1 1 1.2 5M3.5 4.5V11H10"/></symbol>
+    <symbol id="scroll" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="7"/><path d="M12 6v5"/></symbol>
+    <symbol id="move" viewBox="0 0 24 24"><path d="M2 12h20M12 2v20m-3-17 3-3 3 3m-6 14 3 3 3-3M5 9l-3 3 3 3m14-6 3 3-3 3"/></symbol>
+    <symbol id="spin" viewBox="0 0 24 24"><path d="M7 7C4 8 2 10 2 12c0 3 4 5 10 5s10-2 10-5c0-2-2-4-6-5m-7 7 3 3-3 3"/><path d="M12 4v7"/></symbol>
+  </svg>
+  <a href="#generation" class="skip">Skip to comparisons</a>
+  <header class="mast">
+    <canvas class="wave" aria-hidden="true"></canvas>
+    <nav class="wrap" aria-label="Page">
+      <a class="home" href="../../"><svg><use href="#back"/></svg>Huaizhi Qu</a>
+      <div class="nav-links">
+        <a href="#generation">Generation</a><a href="#reconstruction">Reconstruction</a>
+        <a href="#attention">Analysis</a><a href="#method">Method</a><a href="#results">Results</a><a href="#ablation">Ablation</a>
+      </div>
+    </nav>
+    <div class="intro wrap">
+      <div class="venue">ICLR 2027</div>
+      <h1>Align-VAE</h1>
+      <p class="subtitle">Aligning Attention and Geometry in VecSet VAEs for 3D Reconstruction</p>
+      <p class="authors"><a href="../../">Huaizhi Qu<sup>1,2</sup></a> <span>Mingxin Yang<sup>2</sup></span>
+        <span>Xintong Han<sup>2</sup></span> <span>Fangneng Zhan<sup>1,†</sup></span> <span>Chunchao Guo<sup>2,†</sup></span></p>
+      <p class="affiliations"><span><sup>1</sup>The Hong Kong University of Science and Technology</span>
+        <span><sup>2</sup>Tencent Hunyuan</span><span><sup>†</sup>Corresponding authors</span></p>
+      <div class="actions">
+        <span class="review"><svg><use href="#book"/></svg>OpenReview</span>
+        <a class="pill primary" href="https://arxiv.org/pdf/2610.14734" target="_blank" rel="noopener"><svg><use href="#page"/></svg>Paper</a>
+        <a class="pill" href="https://arxiv.org/abs/2610.14734" target="_blank" rel="noopener">arXiv<svg class="out"><use href="#ext"/></svg></a>
+        <a class="pill" href="#citation"><svg><use href="#quote"/></svg>BibTeX</a>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <section id="generation" aria-label="Image-to-3D generation">
+      <div class="showcase" data-turntable>
+        <div class="stage" tabindex="0" role="group" aria-label="Paired mesh viewer. Drag to rotate, scroll to zoom, right-drag to pan. Press 0 to reset.">
+          <div class="viewport">
+            <video muted playsinline loop preload="none" poster="media/rescue.webp" width="1440" height="600"
+              aria-label="Rescue pilot. Baseline on the left and Align-VAE with DiT on the right."></video>
+            <canvas hidden aria-hidden="true"></canvas>
+          </div>
+          <div class="labels"><span>Baseline</span><span>Align-VAE <b>+ DiT</b></span></div>
+          <div class="axis"></div>
+          <button class="condition" aria-label="Enlarge color reference" data-enlarge>
+            <img src="media/rescue-reference.webp" width="1024" height="1024" alt="Rescue pilot color reference">
+            <span>Reference</span>
+          </button>
+          <div class="camera" role="group" aria-label="View controls">
+            <button data-zoom-out aria-label="Zoom out" title="Zoom out"><svg><use href="#zoom-out"/></svg></button>
+            <button data-reset aria-label="Reset view" title="Reset view (0)"><svg><use href="#reset"/></svg><span>100%</span></button>
+            <button data-zoom-in aria-label="Zoom in" title="Zoom in"><svg><use href="#zoom-in"/></svg></button>
+          </div>
+          <button class="expand round" aria-label="Expand player" title="Expand player"><svg><use href="#expand"/></svg></button>
+          <div class="player">
+            <button class="round play" aria-label="Play rotation"><svg><use href="#play"/></svg></button>
+            <input type="range" class="scrub" min="0" max="359.99" step="0.01" value="0" aria-label="Turn both models">
+            <output class="angle">0°</output>
+          </div>
+        </div>
+        <div class="filmstrip">
+          <div class="shot-name"><span class="index">01 / 07</span><strong aria-live="polite">Rescue pilot</strong></div>
+          <div class="shots" role="group" aria-label="Choose a generated pair">
+            <button data-shot="rescue" aria-pressed="true" aria-label="Rescue pilot" title="Rescue pilot"><img loading="lazy" src="media/rescue-thumb.webp" alt=""></button>
+            <button data-shot="cathedral" aria-pressed="false" aria-label="Cathedral" title="Cathedral"><img loading="lazy" src="media/cathedral-thumb.webp" alt=""></button>
+            <button data-shot="dragon" aria-pressed="false" aria-label="Dragon" title="Dragon"><img loading="lazy" src="media/dragon-thumb.webp" alt=""></button>
+            <button data-shot="wristband" aria-pressed="false" aria-label="Wristband" title="Wristband"><img loading="lazy" src="media/wristband-thumb.webp" alt=""></button>
+            <button data-shot="pots" aria-pressed="false" aria-label="Plant pots" title="Plant pots"><img loading="lazy" src="media/pots-thumb.webp" alt=""></button>
+            <button data-shot="column" aria-pressed="false" aria-label="Carved column" title="Carved column"><img loading="lazy" src="media/column-thumb.webp" alt=""></button>
+            <button data-shot="sofa" aria-pressed="false" aria-label="Curved sofa" title="Curved sofa"><img loading="lazy" src="media/sofa-thumb.webp" alt=""></button>
+          </div>
+          <div class="guide">
+            <span><svg><use href="#spin"/></svg>Drag to rotate</span>
+            <span><svg><use href="#scroll"/></svg>Scroll to zoom</span>
+            <span><svg><use href="#move"/></svg>Right-drag to pan</span>
+          </div>
+        </div>
+      </div>
+      <div class="legend">
+        <p><strong>Image-to-3D generation.</strong> Both DiTs use 16-dimensional tokens, the same image condition and the same random seed. The center image shows the original color reference.</p>
+        <details><summary>Generation settings</summary>
+          <p>Each DiT generates 16,384 tokens with 16 channels per token. Both use a 1,024 × 1,024 image condition, 50 Euler steps, CFG 5 and a 518³ decoding grid. Both receive the same preprocessed version of the reference. The models use different training recipes, so these examples compare the two generation systems as a whole.</p>
+        </details>
+      </div>
+      <noscript>Enable JavaScript to rotate the meshes and switch examples. <a href="media/rescue.mp4">Watch the comparison</a>.</noscript>
+    </section>
+
+    <section class="block abstract" aria-labelledby="abstract">
+      <p class="finding"><strong>−26.6%</strong>Median Chamfer distance on ABO compared with VecSet VAE at 8,192 tokens.</p>
+      <div>
+        <h2 id="abstract">Overview</h2>
+        <p>VecSet VAEs encode a 3D shape as a set of tokens, each tied to a sampled point on its surface. We find that a few tokens attract attention from across the shape, and that the decoder sometimes retrieves the same features at distant points. Align-VAE separates global context from local geometry, guides attention with spatial distance, and supervises the predicted surface with normals. These changes improve reconstruction without enlarging the code stored for each shape.</p>
+      </div>
+    </section>
+
+    <section id="reconstruction" class="block">
+      <p class="kicker">01 &nbsp; / &nbsp; Reconstruction</p>
+      <h2>One shape, two reconstructions</h2>
+      <p class="lede">VecSet VAE and Align-VAE encode the same shape as <strong>8,192 tokens with 64 channels each</strong>. Switch the left view to the original mesh to check which details survive reconstruction.</p>
+      <div class="showcase" data-turntable>
+        <div class="stage" tabindex="0" role="group" aria-label="Paired mesh viewer. Drag to rotate, scroll to zoom, right-drag to pan. Press 0 to reset.">
+          <div class="viewport">
+            <video muted playsinline loop preload="none" poster="media/reconstruction/sword-bearer.webp" width="1440" height="600"
+              aria-label="Sword bearer. VecSet VAE on the left and Align-VAE on the right."></video>
+            <canvas hidden aria-hidden="true"></canvas>
+          </div>
+          <div class="labels">
+            <div class="reference-choice" role="group" aria-label="Left mesh">
+              <button data-reference="" aria-pressed="true">VecSet VAE</button>
+              <button data-reference="-original" aria-pressed="false">Original mesh</button>
+            </div>
+            <span>Align-VAE</span>
+          </div>
+          <div class="axis"></div>
+          <div class="camera" role="group" aria-label="View controls">
+            <button data-zoom-out aria-label="Zoom out" title="Zoom out"><svg><use href="#zoom-out"/></svg></button>
+            <button data-reset aria-label="Reset view" title="Reset view (0)"><svg><use href="#reset"/></svg><span>100%</span></button>
+            <button data-zoom-in aria-label="Zoom in" title="Zoom in"><svg><use href="#zoom-in"/></svg></button>
+          </div>
+          <button class="expand round" aria-label="Expand player" title="Expand player"><svg><use href="#expand"/></svg></button>
+          <div class="player">
+            <button class="round play" aria-label="Play rotation"><svg><use href="#play"/></svg></button>
+            <input type="range" class="scrub" min="0" max="359.99" step="0.01" value="0" aria-label="Turn both models">
+            <output class="angle">0°</output>
+          </div>
+        </div>
+        <div class="filmstrip">
+          <div class="shot-name"><span class="index">01 / 05</span><strong aria-live="polite">Sword bearer</strong></div>
+          <div class="shots" role="group" aria-label="Choose a reconstructed pair">
+            <button data-shot="reconstruction/sword-bearer" aria-pressed="true" aria-label="Sword bearer" title="Sword bearer"><img loading="lazy" src="media/reconstruction/sword-bearer-thumb.webp" alt=""></button>
+            <button data-shot="reconstruction/armored-giant" aria-pressed="false" aria-label="Armored giant" title="Armored giant"><img loading="lazy" src="media/reconstruction/armored-giant-thumb.webp" alt=""></button>
+            <button data-shot="reconstruction/twin-blades" aria-pressed="false" aria-label="Twin blades" title="Twin blades"><img loading="lazy" src="media/reconstruction/twin-blades-thumb.webp" alt=""></button>
+            <button data-shot="reconstruction/rabbit-figurine" aria-pressed="false" aria-label="Rabbit figurine" title="Rabbit figurine"><img loading="lazy" src="media/reconstruction/rabbit-figurine-thumb.webp" alt=""></button>
+            <button data-shot="reconstruction/sculpted-bust" aria-pressed="false" aria-label="Sculpted bust" title="Sculpted bust"><img loading="lazy" src="media/reconstruction/sculpted-bust-thumb.webp" alt=""></button>
+          </div>
+          <div class="guide">
+            <span><svg><use href="#spin"/></svg>Drag to rotate</span>
+            <span><svg><use href="#scroll"/></svg>Scroll to zoom</span>
+            <span><svg><use href="#move"/></svg>Right-drag to pan</span>
+          </div>
+        </div>
+      </div>
+      <div class="legend">
+        <p>Both VAEs reconstruct the input directly, without diffusion. The camera, lighting and material are identical across views.</p>
+        <details><summary>Reconstruction settings</summary>
+          <p>Both encoders sample 163,840 surface points with seed 1234. VecSet VAE forms encoder queries from positions and normals. Align-VAE uses positions alone for its queries. Both retain normals in the keys and values. We decode the posterior mode on a 518³ grid. The models share a latent size and use different training schedules. The DiTs above use 16 channels per token.</p>
+        </details>
+      </div>
+    </section>
+    <section class="block" id="attention">
+      <p class="kicker">02 &nbsp; / &nbsp; Attention analysis</p>
+      <h2>How local is a shape token?</h2>
+      <p class="lede">Each token starts at a point on the surface. In a standard VecSet VAE, the top 1% of tokens receive 19.5% of attention across the volume. Pick a token to see where the decoder uses it.</p>
+      <div class="probe" data-probe>
+        <div class="control-line">
+          <h3>Decoder attention <small>· VecSet VAE</small></h3>
+          <div class="budgets" role="group" aria-label="Rank by surface attention">
+            <button data-rank="0" aria-pressed="true">Rank 1</button>
+            <button data-rank="1" aria-pressed="false">Rank 10</button>
+            <button data-rank="2" aria-pressed="false">Median</button>
+          </div>
+        </div>
+        <div class="probe-board">
+          <div class="probe-model">
+            <h4>Surface response</h4>
+            <button data-home aria-label="Reset point cloud view" title="Reset view"><svg><use href="#reset"/></svg></button>
+            <canvas data-cloud tabindex="0" role="img" aria-label="Attention on 8,192 surface points. Drag or use arrow keys to turn, scroll to zoom, right-drag to pan and press 0 to reset."></canvas>
+            <span class="turn-hint"><svg><use href="#spin"/></svg>Drag to rotate</span>
+          </div>
+          <div class="probe-slice">
+            <h4>Volume slice <span data-depth></span></h4>
+            <canvas data-plane width="576" height="576" role="img" aria-label="XY slice of attention at the strongest response"></canvas>
+          </div>
+          <div class="probe-line">
+            <h4>Response along the cut</h4>
+            <svg data-profile viewBox="0 0 300 162" role="img" aria-label="Attention on the dashed line through the peak"></svg>
+            <p><strong data-corr>0.475</strong> Mean shift correlation</p>
+            <small>Higher values indicate a more repetitive response across space.</small>
+          </div>
+          <div class="map-key">
+            <span><b>+</b> Token origin</span><span><i></i> Horizontal cut</span>
+            <span>10⁻⁵<b class="spectrum"></b>1</span>
+          </div>
+        </div>
+        <p class="note" data-reading aria-live="polite">A single token can respond at several distant locations. The cross marks the point where the token started.</p>
+        <details class="read-more">
+          <summary>How to read these measurements</summary>
+          <p>We rank the 8,192 tokens by their average attention over surface queries. The median example is rank 4,097. Both maps show one shape. Each color scale runs logarithmically from 10⁻⁵ to 1, relative to that token’s peak in the corresponding domain. Use the maps to compare spatial patterns. The color scale is relative to each token.</p>
+          <p>The slice cuts through the strongest volume response. The line shows its horizontal profile on a linear scale. For the correlation score we shift each response along the three spatial axes and take the highest correlation at a nonzero shift. The score averages the axes and 64 shapes. See Figures 1 and 2 for the probes and confidence intervals.</p>
+        </details>
+      </div>
+    </section>
+
+<section class="block" id="method">
+      <p class="kicker">03 &nbsp; / &nbsp; Method</p>
+      <h2>How Align-VAE guides attention</h2>
+      <p class="lede">The encoder compresses a point cloud into shape tokens. The decoder retrieves those tokens to predict a signed distance at each 3D query point. We change how the two stages share geometric information.</p>
+      <div class="explanation">
+        <button class="diagram" data-enlarge aria-label="Enlarge the method figure">
+          <img src="media/method.webp" loading="lazy" alt="Align-VAE encoder and decoder diagram, with the four modifications marked" width="2376" height="1736">
+          <svg><use href="#expand"/></svg>
+        </button>
+        <ol>
+          <li><h3>Shared decoder tokens</h3><p>A bank of 256 learned tokens carries global context. The bank is shared across shapes, so the stored code stays the same size.</p></li>
+          <li><h3>Distance-biased attention</h3><p>Each shape token predicts a 3D anchor. The decoder penalizes distant anchors while keeping every token accessible.</p></li>
+          <li><h3>Normal-free queries</h3><p>The encoder keeps normals in its keys and values, while its queries use only information available to the decoder.</p></li>
+          <li><h3>Surface supervision</h3><p>A screened Poisson–inspired loss encourages zero signed distance at surface points and a unit derivative along their normals.</p></li>
+        </ol>
+      </div>
+      <details class="read-more bias-detail">
+        <summary>How much does the distance bias change retrieval?</summary>
+        <p>We freeze the latent code and predicted anchors in variant A2. With the bias enabled, a shape token’s attention logit receives a penalty that grows with the squared distance to its anchor. The shared bank receives no penalty. All tokens remain available to each query.</p>
+        <div class="control-line">
+          <div class="plot-key"><span>Bias off</span><span>Bias on</span></div>
+          <div class="budgets" role="group" aria-label="Probe locations">
+            <button data-population="surface" aria-pressed="true">Surface</button>
+            <button data-population="volume" aria-pressed="false">Volume</button>
+          </div>
+        </div>
+        <div class="vplot" data-plot="bias"></div>
+        <p class="note">Distances are in normalized shape coordinates. Read distance measures how far queries reach for shape tokens. The top 1% column restricts that measure to the most attended shape tokens. Spread describes the spatial extent of a token’s response.</p>
+      </details>
+    </section>
+
+    <section class="block" id="results" data-bench>
+      <p class="kicker">04 &nbsp; / &nbsp; Benchmarks</p>
+      <h2>Reconstruction accuracy</h2>
+      <p class="lede">Compare VAEs at the same shape-token budget. Lower Chamfer distance (CD) means less surface error. Higher F1 means more points agree within the chosen distance threshold.</p>
+      <div class="benchmark-head">
+        <div class="plot-key"><span>VecSet VAE</span><span>Align-VAE</span></div>
+        <div class="control-line budget-line"><span>Tokens</span>
+          <div class="budgets" role="group" aria-label="Shape token budget">
+            <button data-budget="4096" aria-pressed="false">4,096</button>
+            <button data-budget="8192" aria-pressed="true">8,192</button>
+          </div>
+        </div>
+      </div>
+      <div class="bench-part">
+        <div class="control-line">
+          <h3>Three datasets <small>· median scores</small></h3>
+          <div class="metrics" role="group" aria-label="Dataset metric">
+            <button data-measure="0" aria-pressed="true">CD × 10³ ↓</button>
+            <button data-measure="2" aria-pressed="false">F1@0.001 ↑</button>
+            <button data-measure="1" aria-pressed="false">F1@0.01 ↑</button>
+          </div>
+        </div>
+        <div data-plot="main" class="vplot"></div>
+        <p class="insight" data-conclusion aria-live="polite"></p>
+        <details class="all-methods">
+          <summary>All three datasets and methods</summary>
+          <div class="rows" role="region" aria-label="Median reconstruction scores" tabindex="0">
+          <table id="dataset-scores" aria-label="Median reconstruction scores"><thead><tr>
+          <th scope="col" rowspan="2">Method</th>
+          <th scope="col" rowspan="2">Tokens</th>
+          <th scope="colgroup" colspan="3">Objaverse</th>
+          <th scope="colgroup" colspan="3">ABO</th>
+          <th scope="colgroup" colspan="3">In the wild</th>
+          </tr><tr>
+          <th scope="col"><button data-sort aria-label="Sort by Objaverse CD ↓">CD ↓</button></th>
+          <th scope="col"><button data-sort aria-label="Sort by Objaverse F1@.01 ↑">F1@.01 ↑</button></th>
+          <th scope="col"><button data-sort aria-label="Sort by Objaverse F1@.001 ↑">F1@.001 ↑</button></th>
+          <th scope="col"><button data-sort aria-label="Sort by ABO CD ↓">CD ↓</button></th>
+          <th scope="col"><button data-sort aria-label="Sort by ABO F1@.01 ↑">F1@.01 ↑</button></th>
+          <th scope="col"><button data-sort aria-label="Sort by ABO F1@.001 ↑">F1@.001 ↑</button></th>
+          <th scope="col"><button data-sort aria-label="Sort by In the wild CD ↓">CD ↓</button></th>
+          <th scope="col"><button data-sort aria-label="Sort by In the wild F1@.01 ↑">F1@.01 ↑</button></th>
+          <th scope="col"><button data-sort aria-label="Sort by In the wild F1@.001 ↑">F1@.001 ↑</button></th>
+          </tr></thead><tbody>
+          <tr><th scope="row">Dora</th><td>4,096</td><td>5.208</td><td>98.90</td><td>21.15</td><td>5.052</td><td>98.49</td><td>22.31</td><td>4.317</td><td>99.97</td><td>24.03</td></tr>
+          <tr><th scope="row">HY3D-2.1</th><td>4,096</td><td>6.593</td><td>97.72</td><td>24.56</td><td>6.295</td><td>98.28</td><td>25.01</td><td>11.947</td><td>94.92</td><td>25.52</td></tr>
+          <tr><th scope="row">VecSet VAE</th><td>4,096</td><td>4.797</td><td>98.97</td><td>28.93</td><td>5.143</td><td>98.74</td><td>26.32</td><td>3.017</td><td>99.83</td><td>44.33</td></tr>
+          <tr><th scope="row">VecSet VAE</th><td>8,192</td><td>3.773</td><td>99.62</td><td>34.57</td><td>3.927</td><td>99.54</td><td>34.53</td><td>2.479</td><td>99.95</td><td>52.91</td></tr>
+          <tr><th scope="row">LATTICE</th><td>4,096</td><td>5.529</td><td>98.11</td><td>26.20</td><td>5.490</td><td>97.83</td><td>24.24</td><td>3.773</td><td>99.68</td><td>34.86</td></tr>
+          <tr><th scope="row">LATTICE</th><td>8,192</td><td>4.587</td><td>99.17</td><td>29.12</td><td>4.649</td><td>98.92</td><td>28.87</td><td>3.122</td><td>99.89</td><td>42.39</td></tr>
+          <tr class="ours"><th scope="row">Align-VAE</th><td>4,096</td><td>3.923</td><td>99.57</td><td>34.78</td><td>4.011</td><td>99.68</td><td>31.53</td><td>2.523</td><td>99.96</td><td>50.60</td></tr>
+          <tr class="ours"><th scope="row">Align-VAE</th><td>8,192</td><td>3.079</td><td>99.88</td><td>42.35</td><td>2.884</td><td>99.90</td><td>41.20</td><td>2.238</td><td>99.99</td><td>54.68</td></tr>
+          </tbody></table></div>
+          <p class="note">Table 1 · Medians over valid objects. CD is scaled by 10³ and both F1 scores are percentages. VecSet VAE and LATTICE are our reproductions.</p>
+        </details>
+      </div>
+      <div class="bench-part">
+        <div class="control-line"><h3>Dora Bench <small>· mean scores</small></h3><span data-tokens class="budget-label">8,192 tokens</span></div>
+        <p class="dora-take" data-dora-note aria-live="polite"></p>
+        <h4>Chamfer distance <small>× 10³ ↓</small></h4>
+        <div data-plot="cd" class="vplot"></div>
+        <h4>F1@0.001 <small>% ↑</small></h4>
+        <div data-plot="f1" class="vplot"></div>
+        <p class="note">Each level contains 16 shapes. Overall averages valid objects across all levels. Differences below each pair are relative changes in CD or percentage-point changes in F1, measured against VecSet VAE.</p>
+        <details class="all-methods">
+          <summary>All Dora Bench results</summary>
+          <div class="rows" role="region" aria-label="Mean Dora Bench scores" tabindex="0">
+          <table id="dora-scores" aria-label="Mean Dora Bench scores"><thead><tr>
+          <th scope="col" rowspan="2">Method</th>
+          <th scope="col" rowspan="2">Tokens</th>
+          <th scope="colgroup" colspan="2">Level 1</th>
+          <th scope="colgroup" colspan="2">Level 2</th>
+          <th scope="colgroup" colspan="2">Level 3</th>
+          <th scope="colgroup" colspan="2">Level 4</th>
+          <th scope="colgroup" colspan="2">Overall</th>
+          </tr><tr>
+          <th scope="col"><button data-sort aria-label="Sort by Level 1 CD ↓">CD ↓</button></th>
+          <th scope="col"><button data-sort aria-label="Sort by Level 1 F1@.001 ↑">F1@.001 ↑</button></th>
+          <th scope="col"><button data-sort aria-label="Sort by Level 2 CD ↓">CD ↓</button></th>
+          <th scope="col"><button data-sort aria-label="Sort by Level 2 F1@.001 ↑">F1@.001 ↑</button></th>
+          <th scope="col"><button data-sort aria-label="Sort by Level 3 CD ↓">CD ↓</button></th>
+          <th scope="col"><button data-sort aria-label="Sort by Level 3 F1@.001 ↑">F1@.001 ↑</button></th>
+          <th scope="col"><button data-sort aria-label="Sort by Level 4 CD ↓">CD ↓</button></th>
+          <th scope="col"><button data-sort aria-label="Sort by Level 4 F1@.001 ↑">F1@.001 ↑</button></th>
+          <th scope="col"><button data-sort aria-label="Sort by Overall CD ↓">CD ↓</button></th>
+          <th scope="col"><button data-sort aria-label="Sort by Overall F1@.001 ↑">F1@.001 ↑</button></th>
+          </tr></thead><tbody>
+          <tr><th scope="row">Dora</th><td>4,096</td><td>3.927</td><td>13.57</td><td>4.089</td><td>21.41</td><td>3.932</td><td>30.19</td><td>4.083</td><td>26.25</td><td>4.008</td><td>22.85</td></tr>
+          <tr><th scope="row">HY3D-2.1</th><td>4,096</td><td>99.117</td><td>11.78</td><td>66.173</td><td>17.04</td><td>58.317</td><td>15.15</td><td>13.855</td><td>24.43</td><td>59.365</td><td>17.10</td></tr>
+          <tr><th scope="row">VecSet VAE</th><td>4,096</td><td>2.683</td><td>69.97</td><td>2.132</td><td>62.24</td><td>3.030</td><td>49.40</td><td>5.761</td><td>33.77</td><td>3.402</td><td>53.84</td></tr>
+          <tr><th scope="row">VecSet VAE</th><td>8,192</td><td>2.547</td><td>74.21</td><td>2.053</td><td>64.00</td><td>2.732</td><td>52.65</td><td>11.883</td><td>36.61</td><td>4.804</td><td>56.87</td></tr>
+          <tr><th scope="row">LATTICE</th><td>4,096</td><td>2.990</td><td>64.18</td><td>2.937</td><td>55.14</td><td>3.557</td><td>46.29</td><td>4.792</td><td>29.23</td><td>3.569</td><td>48.71</td></tr>
+          <tr><th scope="row">LATTICE</th><td>8,192</td><td>3.033</td><td>65.97</td><td>2.658</td><td>56.27</td><td>3.320</td><td>49.22</td><td>4.086</td><td>35.73</td><td>3.278</td><td>51.57</td></tr>
+          <tr class="ours"><th scope="row">Align-VAE</th><td>4,096</td><td>2.753</td><td>71.99</td><td>2.144</td><td>61.75</td><td>3.016</td><td>49.31</td><td>3.305</td><td>40.40</td><td>2.804</td><td>55.86</td></tr>
+          <tr class="ours"><th scope="row">Align-VAE</th><td>8,192</td><td>2.445</td><td>79.87</td><td>1.943</td><td>65.21</td><td>2.709</td><td>52.01</td><td>2.884</td><td>43.79</td><td>2.495</td><td>60.22</td></tr>
+          </tbody></table></div>
+          <p class="note">Table 2 · Mean CD × 10³ and F1@0.001 (%). LATTICE at 8,192 tokens has 15 valid objects in Level 1 and 63 overall.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="block" id="ablation" data-study>
+      <p class="kicker">05 &nbsp; / &nbsp; Cumulative ablation</p>
+      <h2>What does each component add?</h2>
+      <p class="lede">Starting from VecSet VAE, we add one component at a time and keep the earlier changes. At 4,096 tokens, median CD falls by <strong>32.2%</strong> across 125 shapes. F1@0.001 rises from 35.15% to 49.12%.</p>
+      <div class="study-switches" role="group" aria-label="Highlight a cumulative ablation step">
+        <button data-step="1" aria-pressed="false"><b>A1</b>Decoder bank</button>
+        <button data-step="2" aria-pressed="false"><b>A2</b>Distance bias</button>
+        <button data-step="3" aria-pressed="false"><b>A3</b>Normal-free queries</button>
+        <button data-step="4" aria-pressed="true"><b>A4</b>Normal supervision</button>
+      </div>
+      <div class="interpretation" aria-live="polite">
+        <div data-explain="1" hidden><h3>A1 · A shared decoder bank</h3><p>The 256 shared tokens receive 31.19% of surface-query attention. Adding the bank gives the largest single drop in median CD, from 3.723 to 2.960.</p><div class="paired-ci">A0 → A1 &nbsp; ΔCD × 10³ &nbsp; <strong>−0.763</strong> &nbsp; 95% CI [−0.958, −0.455]</div></div>
+        <div data-explain="2" hidden><h3>A2 · A spatial bias for retrieval</h3><p>After adding the distance bias, the mean distance between a surface query and the tokens it reads falls from 0.175 to 0.035. Repeated responses also become less pronounced.</p><div class="paired-ci">A1 → A2 &nbsp; ΔCD × 10³ &nbsp; <strong>−0.150</strong> &nbsp; 95% CI [−0.408, 0.055]</div></div>
+        <div data-explain="3" hidden><h3>A3 · Position-only encoder queries</h3><p>The most attended input now lies among the 64 nearest neighbors for every encoder query in the probe. Normals remain available through keys and values.</p><div class="paired-ci">A2 → A3 &nbsp; ΔCD × 10³ &nbsp; <strong>−0.087</strong> &nbsp; 95% CI [−0.331, 0.107]</div></div>
+        <div data-explain="4"><h3>A4 · Normal supervision</h3><p>The full variant achieves the lowest surface error. Its normal error rises from 10.82° to 14.48° compared with A3. Matching the surface and matching its orientation are different goals.</p><div class="paired-ci">A3 → A4 &nbsp; ΔCD × 10³ &nbsp; <strong>−0.196</strong> &nbsp; 95% CI [−0.409, −0.007]</div></div>
+      </div>
+      <div class="study-numbers">
+        <div class="control-line">
+          <h3>Five variants <small>· 4,096 tokens</small></h3>
+          <div class="metrics" role="group" aria-label="Ablation metric">
+            <button data-metric="0" aria-pressed="true">CD × 10³ ↓</button>
+            <button data-metric="1" aria-pressed="false">F1@0.001 ↑</button>
+            <button data-metric="2" aria-pressed="false">Sharp coverage ↑</button>
+            <button data-metric="3" aria-pressed="false">Normal error ↓</button>
+          </div>
+        </div>
+        <div class="vplot" data-plot="ablation"></div>
+        <p class="note">CD, F1 and sharp-point coverage (S-F@0.01) are medians over 125 shapes. Normal error is a mean over 64 shapes. The 95% confidence intervals above compare successive variants on the same shapes. The intervals for the CD changes at A2 and A3 include zero. A0–A3 trained for 100k steps and A4 for 110k, so the final comparison also includes additional training.</p>
+        <details class="read-more" data-normals>
+          <summary>How sensitive is the encoder to errors in query normals?</summary>
+          <p>In a separate test we change the normals at encoder query points while holding positions and support features fixed. A3 uses only positions to form queries, so its reconstruction stays the same in all four conditions.</p>
+          <div class="control-line">
+            <h4>CD × 10³ ↓</h4>
+            <div class="budgets" role="group" aria-label="Query normal condition">
+              <button data-condition="Zeroed" aria-pressed="true">Zeroed</button>
+              <button data-condition="Perturbed" aria-pressed="false">Perturbed</button>
+              <button data-condition="Random flips" aria-pressed="false">Random flips</button>
+            </div>
+          </div>
+          <div class="plot-key"><span>Clean</span><span data-change>Zeroed</span></div>
+          <div class="vplot" data-plot="normal"></div>
+          <p class="note">A0 is the baseline. A2 adds the decoder bank and distance bias. A3 removes query normals. Compare against the clean input for each model within this test.</p>
+          <details class="all-methods">
+            <summary>All query conditions and local attention scores</summary>
+            <div class="rows" role="region" aria-label="Query normal sensitivity" tabindex="0">
+          <table id="normal-scores" aria-label="Query normal sensitivity"><thead><tr>
+          <th scope="col" rowspan="1">Model</th>
+          <th scope="col"><button data-sort="text" aria-label="Sort by query normals">Query normals</button></th>
+          <th scope="col"><button data-sort aria-label="Sort by Local selection (%) ↑">Local selection (%) ↑</button></th>
+          <th scope="col"><button data-sort aria-label="Sort by Local mass (%) ↑">Local mass (%) ↑</button></th>
+          <th scope="col"><button data-sort aria-label="Sort by CD ↓">CD ↓</button></th>
+          </tr></thead><tbody>
+          <tr><th scope="row">A0</th><td>Clean</td><td>0.076</td><td>3.05</td><td>4.037</td></tr>
+          <tr><th scope="row">A0</th><td>Zeroed</td><td>0.052</td><td>3.04</td><td>16.414</td></tr>
+          <tr><th scope="row">A0</th><td>Perturbed</td><td>0.078</td><td>3.05</td><td>4.382</td></tr>
+          <tr><th scope="row">A0</th><td>Random flips</td><td>0.076</td><td>2.98</td><td>5.759</td></tr>
+          <tr><th scope="row">A2</th><td>Clean</td><td>0.043</td><td>9.77</td><td>3.026</td></tr>
+          <tr><th scope="row">A2</th><td>Zeroed</td><td>0.043</td><td>9.87</td><td>3.747</td></tr>
+          <tr><th scope="row">A2</th><td>Perturbed</td><td>0.046</td><td>9.76</td><td>3.248</td></tr>
+          <tr><th scope="row">A2</th><td>Random flips</td><td>0.042</td><td>9.47</td><td>4.022</td></tr>
+          <tr><th scope="row">A3</th><td>Clean</td><td>100.000</td><td>53.82</td><td>2.776</td></tr>
+          <tr><th scope="row">A3</th><td>Zeroed</td><td>100.000</td><td>53.82</td><td>2.776</td></tr>
+          <tr><th scope="row">A3</th><td>Perturbed</td><td>100.000</td><td>53.82</td><td>2.776</td></tr>
+          <tr><th scope="row">A3</th><td>Random flips</td><td>100.000</td><td>53.82</td><td>2.776</td></tr>
+          </tbody></table></div>
+          </details>
+        </details>
+        <details class="all-methods">
+          <summary>All ablation scores and attention measurements</summary>
+          <div class="rows" role="region" aria-label="Cumulative ablation scores" tabindex="0">
+          <table id="component-scores" aria-label="Cumulative ablation scores"><thead><tr>
+          <th scope="col" rowspan="1">Variant</th>
+          <th scope="col"><button data-sort="text" aria-label="Sort by component">Component added</button></th>
+          <th scope="col"><button data-sort aria-label="Sort by CD ↓">CD ↓</button></th>
+          <th scope="col"><button data-sort aria-label="Sort by F1@.001 (%) ↑">F1@.001 (%) ↑</button></th>
+          <th scope="col"><button data-sort aria-label="Sort by S-F@.01 (%) ↑">S-F@.01 (%) ↑</button></th>
+          <th scope="col"><button data-sort aria-label="Sort by Normal error (°) ↓">Normal error (°) ↓</button></th>
+          <th scope="col"><button data-sort aria-label="Sort by S-CD ↓">S-CD ↓</button></th>
+          </tr></thead><tbody>
+          <tr><th scope="row">A0</th><td>VecSet VAE</td><td>3.723</td><td>35.15</td><td>97.30</td><td>12.83</td><td>3.049</td></tr>
+          <tr><th scope="row">A1</th><td>+ Decoder bank</td><td>2.960</td><td>42.70</td><td>98.30</td><td>11.92</td><td>2.803</td></tr>
+          <tr><th scope="row">A2</th><td>+ Distance bias</td><td>2.809</td><td>45.99</td><td>98.44</td><td>11.61</td><td>2.759</td></tr>
+          <tr><th scope="row">A3</th><td>− Query normals</td><td>2.723</td><td>46.71</td><td>99.11</td><td>10.82</td><td>2.480</td></tr>
+          <tr class="ours"><th scope="row">A4</th><td>+ Normal supervision</td><td>2.526</td><td>49.12</td><td>99.50</td><td>14.48</td><td>2.281</td></tr>
+          </tbody></table></div>
+          <h4>Attention measurements</h4>
+          <div class="rows" role="region" aria-label="Geometric attention diagnostics" tabindex="0">
+          <table id="probe-scores" aria-label="Geometric attention diagnostics"><thead><tr>
+          <th scope="col" rowspan="1">Variant</th>
+          <th scope="col"><button data-sort aria-label="Sort by Local selection (%) ↑">Local selection (%) ↑</button></th>
+          <th scope="col"><button data-sort aria-label="Sort by Local mass (%) ↑">Local mass (%) ↑</button></th>
+          <th scope="col"><button data-sort aria-label="Sort by Bank mass (%)">Bank mass (%)</button></th>
+          <th scope="col"><button data-sort aria-label="Sort by Shift correlation ↓">Shift correlation ↓</button></th>
+          </tr></thead><tbody>
+          <tr><th scope="row">A0</th><td>0.076</td><td>3.05</td><td>0.00</td><td>0.392</td></tr>
+          <tr><th scope="row">A1</th><td>0.063</td><td>13.80</td><td>31.19</td><td>0.344</td></tr>
+          <tr><th scope="row">A2</th><td>0.043</td><td>9.77</td><td>54.27</td><td>0.052</td></tr>
+          <tr><th scope="row">A3</th><td>100.000</td><td>53.82</td><td>53.17</td><td>0.034</td></tr>
+          <tr class="ours"><th scope="row">A4</th><td>100.000</td><td>46.73</td><td>48.69</td><td>0.031</td></tr>
+          </tbody></table></div>
+          <p class="note">Local selection counts queries whose highest-weight input is among their 64 nearest neighbors. Local mass sums attention to those neighbors. Bank mass is the fraction assigned to shared tokens. Smaller shift correlation means less spatial repetition.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="block" id="citation">
+      <p class="kicker">06 &nbsp; / &nbsp; Citation</p>
+      <div class="cite-heading"><h2>BibTeX</h2>
+        <div class="cite-actions">
+          <a href="align-vae.bib" download>Download .bib</a>
+          <button class="pill" data-copy><svg><use href="#copy"/></svg><span aria-live="polite">Copy</span></button>
+        </div>
+      </div>
+      <pre><code>@misc{qu2026alignvaealigningattentiongeometry,
+      title={Align-VAE: Aligning Attention and Geometry in VecSet VAEs for 3D Reconstruction},&#32;
+      author={Huaizhi Qu and Mingxin Yang and Xintong Han and Fangneng Zhan and Chunchao Guo},
+      year={2026},
+      eprint={2610.14734},
+      archivePrefix={arXiv},
+      primaryClass={cs.CV},
+      url={https://arxiv.org/abs/2610.14734},&#32;
+}</code></pre>
+    </section>
+  </main>
+  <footer class="wrap"><a class="home" href="../../"><svg><use href="#back"/></svg>Huaizhi Qu</a><a href="#top">Back to top ↑</a></footer>
+  <dialog aria-label="Enlarged figure"><button class="round" aria-label="Close enlarged figure"><svg><use href="#close"/></svg></button><img alt=""></dialog>
+</body>
+</html>

@@ -488,8 +488,8 @@ const PublicationsTerminal: React.FC = () => {
                       {pub.emoji && emojiIconMap[pub.emoji] && (
                         <Icon as={emojiIconMap[pub.emoji]} boxSize="14px" color={venueColors[pub.venueType].fg} mr={1} flexShrink={0} />
                       )}
-                      {(pub.links.arxiv || pub.links.paper || pub.links.projectPage) ? (
-                        <Link href={pub.links.arxiv || pub.links.paper || pub.links.projectPage} isExternal onClick={(e) => e.stopPropagation()} _hover={{ textDecoration: 'underline', color: termCommand }} flex="1">
+                      {(pub.links.projectPage || pub.links.arxiv || pub.links.paper) ? (
+                        <Link href={pub.links.projectPage || pub.links.arxiv || pub.links.paper} isExternal onClick={(e) => e.stopPropagation()} _hover={{ textDecoration: 'underline', color: termCommand }} flex="1">
                           <Text fontWeight="medium">{pub.title}</Text>
                         </Link>
                       ) : (
@@ -526,6 +526,11 @@ const PublicationsTerminal: React.FC = () => {
                           {badge}
                         </Badge>
                       ))}
+                      {pub.links.projectPage && (
+                        <Link href={pub.links.projectPage} isExternal onClick={(e) => e.stopPropagation()} color={termCommand} fontSize="xs" px={1}>
+                          <Icon as={FaGlobe} mr={1} verticalAlign="middle" />Project
+                        </Link>
+                      )}
                       {pub.links.code && (
                         <Link href={pub.links.code} isExternal onClick={(e) => e.stopPropagation()} _hover={{ color: termHighlight }}>
                           <Icon as={FaGithub} boxSize="14px" color={termSuccess} />

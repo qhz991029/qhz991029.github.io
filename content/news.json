@@ -9,7 +9,7 @@
     "date": "2026",
     "sortDate": "2026-12-17",
     "links": [
-      { "text": "OpenReview", "url": "https://openreview.net/forum?id=TjInKkUYCl", "icon": "FaExternalLinkAlt" },
+      { "text": "Project", "url": "/papers/align-vae/", "icon": "FaGlobe" },
       { "text": "arXiv", "url": "https://arxiv.org/abs/2610.14734", "icon": "FaFileAlt" }
     ]
   },

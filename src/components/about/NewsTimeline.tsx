@@ -101,7 +101,7 @@ const NewsTimeline: React.FC<NewsTimelineProps> = ({ news, showHeader: _showHead
     const map: Record<string, string> = {};
     if (publications) {
       for (const pub of publications) {
-        const url = pub.links.arxiv || pub.links.paper || pub.links.projectPage;
+        const url = pub.links.projectPage || pub.links.arxiv || pub.links.paper;
         if (!url) continue;
         // 1. Short name from title before ":"
         const colonIdx = pub.title.indexOf(':');

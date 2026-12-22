@@ -39,8 +39,8 @@ const PublicationCard = ({ pub }: { pub: any }) => {
               {pub.venueType === 'preprint' ? pub.venue : pub.venue.includes(String(pub.year)) ? pub.venue : `${pub.venue} ${pub.year}`}
             </Text>
           </HStack>
-          {(pub.links.arxiv || pub.links.paper || pub.links.projectPage) ? (
-                    <Link href={pub.links.arxiv || pub.links.paper || pub.links.projectPage} isExternal _hover={{ textDecoration: 'underline' }}>
+          {(pub.links.projectPage || pub.links.arxiv || pub.links.paper) ? (
+                    <Link href={pub.links.projectPage || pub.links.arxiv || pub.links.paper} isExternal _hover={{ textDecoration: 'underline' }}>
                       <Heading size="sm" lineHeight="tall" fontWeight="semibold" color={'var(--heading-color)'}>{pub.title}</Heading>
                     </Link>
                   ) : (
@@ -81,6 +81,15 @@ const PublicationCard = ({ pub }: { pub: any }) => {
                 <DynamicIcon name="FaChevronRight" boxSize={2.5} style={{ transform: isAbstractOpen ? 'rotate(90deg)' : 'none', transition: 'transform 0.15s' }} />
                 <Text>{t('about.abstract')}</Text>
               </HStack>
+            )}
+            {pub.links.projectPage && (
+              <Link href={pub.links.projectPage} isExternal _hover={{ textDecoration: 'none' }}>
+                <HStack spacing={1.5} px={2.5} py={1} borderRadius="sm" border="1px solid" borderColor={borderColor}
+                  color={'var(--secondary-text)'} fontSize="xs" fontFamily="mono" transition="all 0.15s" _hover={{ borderColor: 'cyan.400', color: 'cyan.400' }}>
+                  <DynamicIcon name="FaGlobe" boxSize={2.5} />
+                  <Text>Project</Text>
+                </HStack>
+              </Link>
             )}
             {pub.links.code && (
               <Link href={pub.links.code} isExternal _hover={{ textDecoration: 'none' }}>
