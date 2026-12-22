@@ -1,34 +1,25 @@
 'use strict'
 
-// One surface of points at the edges of each project masthead.
-function drawSurface(canvas) {
-  const { width, height } = canvas.getBoundingClientRect()
-  const resolution = Math.min(2, window.devicePixelRatio || 1)
-  canvas.width = width * resolution
-  canvas.height = height * resolution
-  const c = canvas.getContext('2d')
-  if (!c) return
-  c.scale(resolution, resolution)
-  for (const side of [-1, 1]) {
-    const span = Math.min(630, width * .385)
-    for (let i = 0; i < 44; i++) {
-      const z = i / 43
-      const dots = Math.ceil(span / 9)
-      for (let j = 0; j < dots; j++) {
-        const x = (j + 3 * z + 1.3 * z * Math.sin(j * .18) - 3) / dots
-        const a = x * 6.8 + z * 2.15 + side * .64
-        const y = height * (.53 + .205 * Math.cos(a) * (1 - .65 * x) + .44 * (z - .5) + .081 * Math.sin(1.83 * a))
-        const alpha = .52 * (1 - x) ** 1.9 * Math.sin((.9 * z + .05) * Math.PI) * Math.min(1, Math.max(0, (y - 55) / 80))
-        c.fillStyle = 'rgba(66, 96, 229,' + alpha + ')'
-        c.beginPath()
-        c.arc(side < 0 ? x * span : width - x * span, y, 1.24 - .63 * x, 0, 2 * Math.PI)
-        c.fill()
-      }
+// Compact navigation keeps every section reachable on smaller screens.
+const menu = document.querySelector('.menu')
+if (menu) {
+  const nav = menu.closest('nav')
+  const show = open => menu.setAttribute('aria-expanded', String(open))
+  menu.addEventListener('click', () => show(menu.getAttribute('aria-expanded') !== 'true'))
+  nav.querySelector('.nav-links').addEventListener('click', () => show(false))
+  document.addEventListener('click', event => {
+    if (!nav.contains(event.target)) show(false)
+  })
+  nav.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
+      show(false)
+      menu.focus()
     }
-  }
+  })
+  nav.addEventListener('focusout', event => {
+    if (!nav.contains(event.relatedTarget)) show(false)
+  })
 }
-const surface = document.querySelector('.wave')
-if (surface) new ResizeObserver(() => drawSurface(surface)).observe(surface)
 
 const motion = window.matchMedia('(prefers-reduced-motion: reduce)')
 const dialog = document.querySelector('dialog')
@@ -49,6 +40,7 @@ function pairedCamera(stage, video, pause, home) {
   let scale = 1, dx = 0, dy = 0
   let pan = null, raf = 0
   const maxZoom = 4
+  const backdrop = getComputedStyle(stage).getPropertyValue('--stage').trim()
 
   function paint() {
     if (canvas.hidden) return
@@ -59,7 +51,7 @@ function pairedCamera(stage, video, pause, home) {
     const sh = source.videoHeight || source.naturalHeight
     const x = (dx + (1 - scale) / 2) * w
     const y = (dy + (1 - scale) / 2) * h
-    ctx.fillStyle = '#eff3fd'
+    ctx.fillStyle = backdrop
     ctx.fillRect(0, 0, w * 2, h)
     for (let side = 0; side < 2; side++) {
       ctx.save()

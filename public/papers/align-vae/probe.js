@@ -10,7 +10,7 @@
   const points = Array.from({length:buffer.byteLength / 6}, (_,i) => ({
     xyz:[0,1,2].map(j => buffer.getInt16(i*6+j*2,true)/32768), id:i
   }))
-  const palette = ['#18205a','#3750b9','#237bd8','#18b8d6','#62e9ca','#ffd364','#ff6748']
+  const palette = ['#554050','#813e51','#ad4744','#d76434','#ee9f48','#f7d574','#fff9c4']
   const spectrum = document.createElement('canvas')
   spectrum.width = 256
   spectrum.height = 1
@@ -36,7 +36,7 @@
     ctx.moveTo(x,y-r); ctx.lineTo(x,y+r)
     ctx.lineCap = 'round'
     ctx.lineWidth = .55*r
-    ctx.strokeStyle = '#071333'
+    ctx.strokeStyle = '#1c1511'
     ctx.stroke()
     ctx.lineWidth = .26*r
     ctx.strokeStyle = '#fff'
@@ -105,14 +105,14 @@
     const curve = data.cut.map((y,i) => (i?'L':'M')+(30+i*256/65).toFixed(2)+' '+(135-y*120).toFixed(2)).join(' ')
     const peak = 30 + data.cut.indexOf(1)*256/65
     chart.innerHTML = '<defs><linearGradient id="inkfill" x1="0" y1="0" x2="0" y2="1">' +
-      '<stop stop-color="#56e1ce" stop-opacity=".48"/><stop offset="1" stop-color="#56e1ce" stop-opacity=".04"/></linearGradient></defs>' +
-      '<path d="M30 15H286M30 75H286M30 135H286" stroke="#455173" stroke-dasharray="3 4" stroke-width="1"/>' +
-      '<g font-size="11" text-anchor="end" stroke="none" fill="#c4cee7">' +
+      '<stop stop-color="#ffbd82" stop-opacity=".48"/><stop offset="1" stop-color="#ffbd82" stop-opacity=".04"/></linearGradient></defs>' +
+      '<path d="M30 15H286M30 75H286M30 135H286" stroke="#645c54" stroke-dasharray="3 4" stroke-width="1"/>' +
+      '<g font-size="11" text-anchor="end" stroke="none" fill="#e3dbce">' +
       '<text x="23" y="19">1</text><text x="23" y="79">0.5</text><text x="23" y="139">0</text></g>' +
-      '<g font-size="11" text-anchor="middle" stroke="none" fill="#c4cee7"><text x="30" y="154">−1</text>' +
+      '<g font-size="11" text-anchor="middle" stroke="none" fill="#e3dbce"><text x="30" y="154">−1</text>' +
       '<text x="158" y="154">0</text><text x="286" y="154">1</text></g>' +
       '<path d="' + curve + ' L286 135H30Z" fill="url(#inkfill)" stroke="none"/>' +
-      '<path d="' + curve + '" stroke="#5aead9" stroke-width="2"/><circle cx="' + peak + '" cy="15" r="4" stroke="none" fill="#ff926b"/>'
+      '<path d="' + curve + '" stroke="#ffbf88" stroke-width="2"/><circle cx="' + peak + '" cy="15" r="4" stroke="none" fill="#ffe394"/>'
   }
   function change(i) {
     data = window.alignProbe.ranks[i]

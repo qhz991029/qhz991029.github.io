@@ -2,6 +2,12 @@
 
 Each paper lives at `/papers/<slug>/`. The directory contains a static HTML document and its media. The shared stylesheet, interactions, and locally hosted fonts in `public/papers/shared/` keep the papers visually consistent. Vite serves the same directory URL during development and preview.
 
+## Shared layout
+
+Use the paper title and subtitle in `.title-line`, the authors and affiliations in `.byline`, and the venue and links in `.resources`. Keep the comparison figure immediately below the title block. Place each section title and its opening paragraph together in `.section-heading`. Use the same anchor names for the wide navigation and compact menu.
+
+The palette and typography live in `public/papers/shared/paper.css`. Newsreader sets titles, Inter sets body text, and IBM Plex Mono sets numeric labels. Use the warm paper background, terracotta accent and sage comparison bars across papers. Match the viewer background to the exported frames. Keep the original colors of input photographs and apply the same material to both meshes.
+
 ## Adding a paper
 
 1. Create `public/papers/<slug>/index.html` and a sibling `media/` directory. Use lowercase letters, digits and hyphens for the slug. Start with the Align-VAE markup. Keep the shared stylesheet, script, SVG symbols and figure dialog. Replace the metadata, links, author list, paper content, citation and social image. Remove any unused sections and navigation links.

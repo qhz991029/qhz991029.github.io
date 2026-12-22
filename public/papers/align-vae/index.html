@@ -8,9 +8,9 @@
   <meta property="og:title" content="Align-VAE — ICLR 2027">
   <meta property="og:description" content="Aligning Attention and Geometry in VecSet VAEs for 3D Reconstruction">
   <meta property="og:image" content="https://qhz991029.github.io/papers/align-vae/media/cover.webp">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#fcfbf8">
   <link rel="icon" href="../shared/mark.svg" type="image/svg+xml">
-  <link rel="preload" href="../shared/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../shared/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="media/rescue.webp" as="image">
   <link rel="stylesheet" href="../shared/paper.css">
   <link rel="stylesheet" href="probe.css">
@@ -21,10 +21,8 @@
 <body id="top">
   <svg hidden aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
     <symbol id="back" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></symbol>
-    <symbol id="page" viewBox="0 0 24 24"><path d="M6 2.5h8L20 9v11a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 20V4a1.5 1.5 0 0 1 2-1.5ZM14 3v6h6M8 13h8m-8 4h6"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v17M5 13l7 7 7-7"/></symbol>
     <symbol id="ext" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
-    <symbol id="book" viewBox="0 0 24 24"><path d="M12 5c-3-2-6-2-10-1v15c3-1 7-1 10 1 3-2 7-2 10-1V4c-4-1-7-1-10 1v15"/></symbol>
-    <symbol id="quote" viewBox="0 0 24 24"><path d="M9 5c-4 1-6 4-6 9v4h7v-7H6M20 5c-4 1-6 4-6 9v4h7v-7h-4"/></symbol>
     <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="M7 4v16l13-8Z"/></symbol>
     <symbol id="pause" viewBox="0 0 24 24"><path stroke-width="4" d="M8 5v14M16 5v14"/></symbol>
     <symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></symbol>
@@ -39,27 +37,32 @@
   </svg>
   <a href="#generation" class="skip">Skip to comparisons</a>
   <header class="mast">
-    <canvas class="wave" aria-hidden="true"></canvas>
     <nav class="wrap" aria-label="Page">
       <a class="home" href="../../"><svg><use href="#back"/></svg>Huaizhi Qu</a>
-      <div class="nav-links">
+      <button class="menu" aria-controls="sections" aria-expanded="false">Sections<svg><use href="#down"/></svg></button>
+      <div class="nav-links" id="sections">
         <a href="#generation">Generation</a><a href="#reconstruction">Reconstruction</a>
         <a href="#attention">Analysis</a><a href="#method">Method</a><a href="#results">Results</a><a href="#ablation">Ablation</a>
       </div>
     </nav>
     <div class="intro wrap">
-      <div class="venue">ICLR 2027</div>
-      <h1>Align-VAE</h1>
-      <p class="subtitle">Aligning Attention and Geometry in VecSet VAEs for 3D Reconstruction</p>
-      <p class="authors"><a href="../../">Huaizhi Qu<sup>1,2</sup></a> <span>Mingxin Yang<sup>2</sup></span>
-        <a href="https://xthan.github.io/" target="_blank" rel="noopener">Xintong Han<sup>2</sup></a> <a href="https://fnzhan.com/" target="_blank" rel="noopener">Fangneng Zhan<sup>1,†</sup></a> <span>Chunchao Guo<sup>2,†</sup></span></p>
-      <p class="affiliations"><span><sup>1</sup>The Hong Kong University of Science and Technology</span>
-        <span><sup>2</sup>Tencent Hunyuan</span><span><sup>†</sup>Corresponding authors</span></p>
-      <div class="actions">
-        <span class="review"><svg><use href="#book"/></svg>OpenReview</span>
-        <a class="pill primary" href="https://arxiv.org/pdf/2610.14734" target="_blank" rel="noopener"><svg><use href="#page"/></svg>Paper</a>
-        <a class="pill" href="https://arxiv.org/abs/2610.14734" target="_blank" rel="noopener">arXiv<svg class="out"><use href="#ext"/></svg></a>
-        <a class="pill" href="#citation"><svg><use href="#quote"/></svg>BibTeX</a>
+      <div class="title-line">
+        <h1>Align-VAE</h1>
+        <p class="subtitle">Aligning Attention and Geometry in<br> VecSet VAEs for 3D Reconstruction</p>
+      </div>
+      <div class="byline">
+        <p class="authors"><a href="../../">Huaizhi Qu<sup>1,2</sup></a> <span>Mingxin Yang<sup>2</sup></span>
+          <a href="https://xthan.github.io/" target="_blank" rel="noopener">Xintong Han<sup>2</sup></a> <a href="https://fnzhan.com/" target="_blank" rel="noopener">Fangneng Zhan<sup>1,†</sup></a> <span>Chunchao Guo<sup>2,†</sup></span></p>
+        <p class="affiliations"><span><sup>1</sup>The Hong Kong University of Science and Technology</span>
+          <span><sup>2</sup>Tencent Hunyuan</span><span><sup>†</sup>Corresponding authors</span></p>
+      </div>
+      <div class="resources">
+        <div class="venue">ICLR 2027 <span class="review">OpenReview</span></div>
+        <div class="actions">
+          <a href="https://arxiv.org/pdf/2610.14734" target="_blank" rel="noopener">Paper<svg><use href="#ext"/></svg></a>
+          <a href="https://arxiv.org/abs/2610.14734" target="_blank" rel="noopener">arXiv<svg><use href="#ext"/></svg></a>
+          <a href="#citation">BibTeX<svg><use href="#down"/></svg></a>
+        </div>
       </div>
     </div>
   </header>
@@ -73,7 +76,6 @@
             <canvas hidden aria-hidden="true"></canvas>
           </div>
           <div class="labels"><span>Baseline</span><span>Align-VAE <b>+ DiT</b></span></div>
-          <div class="axis"></div>
           <button class="condition" aria-label="Enlarge color reference" data-enlarge>
             <img src="media/rescue-reference.webp" width="1024" height="1024" alt="Rescue pilot color reference">
             <span>Reference</span>
@@ -126,9 +128,13 @@
     </section>
 
     <section id="reconstruction" class="block">
-      <p class="kicker">01 &nbsp; / &nbsp; Reconstruction</p>
-      <h2>One shape, two reconstructions</h2>
-      <p class="lede">VecSet VAE and Align-VAE encode the same shape as <strong>8,192 tokens with 64 channels each</strong>. Switch the left view to the original mesh to check which details survive reconstruction.</p>
+      <div class="section-heading">
+        <div>
+          <p class="kicker">Reconstruction</p>
+          <h2>One shape, two reconstructions</h2>
+        </div>
+        <p class="lede">VecSet VAE and Align-VAE encode the same shape as <strong>8,192 tokens with 64 channels each</strong>. Switch the left view to the original mesh to check which details survive reconstruction.</p>
+      </div>
       <div class="showcase" data-turntable>
         <div class="stage" tabindex="0" role="group" aria-label="Paired mesh viewer. Drag to rotate, scroll to zoom, right-drag to pan. Press 0 to reset.">
           <div class="viewport">
@@ -143,7 +149,6 @@
             </div>
             <span>Align-VAE</span>
           </div>
-          <div class="axis"></div>
           <div class="camera" role="group" aria-label="View controls">
             <button data-zoom-out aria-label="Zoom out" title="Zoom out"><svg><use href="#zoom-out"/></svg></button>
             <button data-reset aria-label="Reset view" title="Reset view (0)"><svg><use href="#reset"/></svg><span>100%</span></button>
@@ -173,16 +178,20 @@
         </div>
       </div>
       <div class="legend">
-        <p>Both VAEs reconstruct the input directly, without diffusion. The camera, lighting and material are identical across views.</p>
+        <p><strong>3D reconstruction.</strong> Both VAEs reconstruct the input directly, without diffusion. The camera, lighting and material are identical across views.</p>
         <details><summary>Reconstruction settings</summary>
           <p>Both encoders sample 163,840 surface points with seed 1234. VecSet VAE forms encoder queries from positions and normals. Align-VAE uses positions alone for its queries. Both retain normals in the keys and values. We decode the posterior mode on a 518³ grid. The models share a latent size and use different training schedules. The DiTs above use 16 channels per token.</p>
         </details>
       </div>
     </section>
     <section class="block" id="attention">
-      <p class="kicker">02 &nbsp; / &nbsp; Attention analysis</p>
-      <h2>How local is a shape token?</h2>
-      <p class="lede">Each token starts at a point on the surface. In a standard VecSet VAE, the top 1% of tokens receive 19.5% of attention across the volume. Pick a token to see where the decoder uses it.</p>
+      <div class="section-heading">
+        <div>
+          <p class="kicker">Attention analysis</p>
+          <h2>How local is a shape token?</h2>
+        </div>
+        <p class="lede">Each token starts at a point on the surface. In a standard VecSet VAE, the top 1% of tokens receive 19.5% of attention across the volume. Pick a token to see where the decoder uses it.</p>
+      </div>
       <div class="probe" data-probe>
         <div class="control-line">
           <h3>Decoder attention <small>· VecSet VAE</small></h3>
@@ -223,10 +232,14 @@
       </div>
     </section>
 
-<section class="block" id="method">
-      <p class="kicker">03 &nbsp; / &nbsp; Method</p>
-      <h2>How Align-VAE guides attention</h2>
-      <p class="lede">The encoder compresses a point cloud into shape tokens. The decoder retrieves those tokens to predict a signed distance at each 3D query point. We change how the two stages share geometric information.</p>
+    <section class="block" id="method">
+      <div class="section-heading">
+        <div>
+          <p class="kicker">Method</p>
+          <h2>How Align-VAE guides attention</h2>
+        </div>
+        <p class="lede">The encoder compresses a point cloud into shape tokens. The decoder retrieves those tokens to predict a signed distance at each 3D query point. We change how the two stages share geometric information.</p>
+      </div>
       <div class="explanation">
         <button class="diagram" data-enlarge aria-label="Enlarge the method figure">
           <img src="media/method.webp" loading="lazy" alt="Align-VAE encoder and decoder diagram, with the four modifications marked" width="2376" height="1736">
@@ -255,9 +268,13 @@
     </section>
 
     <section class="block" id="results" data-bench>
-      <p class="kicker">04 &nbsp; / &nbsp; Benchmarks</p>
-      <h2>Reconstruction accuracy</h2>
-      <p class="lede">Compare VAEs at the same shape-token budget. Lower Chamfer distance (CD) means less surface error. Higher F1 means more points agree within the chosen distance threshold.</p>
+      <div class="section-heading">
+        <div>
+          <p class="kicker">Benchmarks</p>
+          <h2>Reconstruction accuracy</h2>
+        </div>
+        <p class="lede">Compare VAEs at the same shape-token budget. Lower Chamfer distance (CD) means less surface error. Higher F1 means more points agree within the chosen distance threshold.</p>
+      </div>
       <div class="benchmark-head">
         <div class="plot-key"><span>VecSet VAE</span><span>Align-VAE</span></div>
         <div class="control-line budget-line"><span>Tokens</span>
@@ -356,9 +373,13 @@
     </section>
 
     <section class="block" id="ablation" data-study>
-      <p class="kicker">05 &nbsp; / &nbsp; Cumulative ablation</p>
-      <h2>What does each component add?</h2>
-      <p class="lede">Starting from VecSet VAE, we add one component at a time and keep the earlier changes. At 4,096 tokens, median CD falls by <strong>32.2%</strong> across 125 shapes. F1@0.001 rises from 35.15% to 49.12%.</p>
+      <div class="section-heading">
+        <div>
+          <p class="kicker">Cumulative ablation</p>
+          <h2>What does each component add?</h2>
+        </div>
+        <p class="lede">Starting from VecSet VAE, we add one component at a time and keep the earlier changes. At 4,096 tokens, median CD falls by <strong>32.2%</strong> across 125 shapes. F1@0.001 rises from 35.15% to 49.12%.</p>
+      </div>
       <div class="study-switches" role="group" aria-label="Highlight a cumulative ablation step">
         <button data-step="1" aria-pressed="false"><b>A1</b>Decoder bank</button>
         <button data-step="2" aria-pressed="false"><b>A2</b>Distance bias</button>
@@ -461,11 +482,10 @@
     </section>
 
     <section class="block" id="citation">
-      <p class="kicker">06 &nbsp; / &nbsp; Citation</p>
       <div class="cite-heading"><h2>BibTeX</h2>
         <div class="cite-actions">
           <a href="align-vae.bib" download>Download .bib</a>
-          <button class="pill" data-copy><svg><use href="#copy"/></svg><span aria-live="polite">Copy</span></button>
+          <button data-copy><svg><use href="#copy"/></svg><span aria-live="polite">Copy</span></button>
         </div>
       </div>
       <pre><code>@misc{qu2026alignvaealigningattentiongeometry,
